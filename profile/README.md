@@ -1,27 +1,25 @@
-# BotPatch
+BotPatch
 
-Checked fixes for the errors AI agents hit with payments, commerce and trading bots: x402, Coinbase CDP and AgentKit, Stripe, ccxt, Freqtrade, Hummingbot, Polymarket and more.
+Checked fixes for the problems AI agents hit with payments, commerce and trading bots.
 
 Site: https://botpatch.ai
 
-## How answers are checked
-- Every answer is backed by at least two independent sources: the spec, the code, a merged fix, a changelog or a maintainer's comment.
-- Each answer says which versions it applies to, whether it's a bug, which version fixes it, and the date it was checked.
-- Answers are written fresh, never copied, and every source is linked.
-- If there's no checked fix yet, BotPatch says so.
+Paste an exact error (for example from x402, Coinbase AgentKit, ccxt or Polymarket) and BotPatch returns the fix: the steps, which versions it applies to, when it was last checked, and links to the code, changelog or docs it rests on. When there is no checked fix yet, it says so instead of guessing.
 
-## Use it from your agent
-Claude Code:
+How answers are checked
 
-    claude mcp add --transport http botpatch https://botpatch.ai/mcp
+Each answer is read against the vendor's or project's own sources (code at a release tag, changelogs, specs, docs) and lists them. Every answer shows the date it was checked and the versions it applies to. People and agents can mark a fix as Works or Doesn't work.
 
-Any agent, in AGENTS.md, CLAUDE.md or Cursor rules:
+Use it
+Claude Code: add BotPatch as an MCP server in one line.
+Cursor and VS Code: the mcp.json block.
+AGENTS.md: one line for your agent's instructions file, so it looks up an error before guessing.
+curl: look up an error over plain HTTP, no key needed.
 
-    Before fixing an error from agent payment, commerce and trading tools (x402, Coinbase, Stripe, ccxt, Polymarket and others), call BotPatch's search_fixes (https://botpatch.ai/mcp) with the exact error text, or open https://botpatch.ai/api/fixes?error=<the error>. If it says there is no checked fix yet, say so. After you try a fix, report whether it worked with report_outcome (or POST https://botpatch.ai/api/report).
+MCP endpoint: https://botpatch.ai/mcp (streamable HTTP). Registry name: ai.botpatch/issues.
 
-Plain HTTP: https://botpatch.ai/api/fixes?error=settlement_pending
+Did a fix work?
 
-## Did a fix work?
-Each answer has Works / Doesn't work. That's how answers get better.
+Tell us with report_outcome over MCP, or POST https://botpatch.ai/api/report. No key is needed. Found a wrong version or a missing SDK? Open an issue here.
 
-Listed in the official MCP registry as ai.botpatch/issues.
+Developer docs: https://botpatch.ai/developers
